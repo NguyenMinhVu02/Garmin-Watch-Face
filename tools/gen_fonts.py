@@ -1,0 +1,85 @@
+"""Sinh font bitmap (AngelCode BMFont .fnt + .png) cho Connect IQ từ file TTF.
+
+Cách dùng:
+    python gen_fonts.py <Nunito.ttf> <thư mục resources/fonts>
+
+Cần Pillow. Nunito là font biến thiên (trục Weight 200..1000).
+"""
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+VIET = ("ÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚÝàáâãèéêìíòóôõùúýĂăĐđĨĩŨũƠơƯư"
+        "ẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộ"
+        "ỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ")
+ASCII = "".join(chr(c) for c in range(32, 127))
+
+# (tên file, cỡ px, độ đậm, bộ ký tự)
+FONTS = [
+    ("nunito_time", 134, 500, "0123456789:"),
+    ("nunito_date", 27, 500, ASCII + VIET),
+    ("nunito_data", 34, 600, "0123456789-.k "),
+]
+
+PAD = 2          # khoảng trống quanh mỗi glyph trong atlas
+ATLAS_W = 512
+
+
+def build(ttf: Path, out_dir: Path, name: str, size: int, weight: int, chars: str) -> None:
+    font = ImageFont.truetype(str(ttf), size)
+    font.set_variation_by_axes([weight])
+    ascent, descent = font.getmetrics()
+
+    glyphs = []
+    for ch in dict.fromkeys(chars):  # bỏ trùng, giữ thứ tự
+        l, t, r, b = font.getbbox(ch, anchor="ls")
+        glyphs.append((ch, l, t, r, b, round(font.getlength(ch))))
+
+    # Xếp glyph theo hàng vào atlas.
+    x = y = PAD
+    row_h = 0
+    places = []
+    for ch, l, t, r, b, adv in glyphs:
+        w, h = max(r - l, 0), max(b - t, 0)
+        if x + w + PAD > ATLAS_W:
+            x, y = PAD, y + row_h + PAD
+            row_h = 0
+        places.append((x, y))
+        x += w + PAD
+        row_h = max(row_h, h)
+    atlas_h = y + row_h + PAD
+
+    img = Image.new("RGBA", (ATLAS_W, atlas_h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    lines = [
+        f'info face="Nunito" size={size} bold=0 italic=0 charset="" unicode=1 '
+        f'stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing={PAD},{PAD}',
+        f"common lineHeight={ascent + descent} base={ascent} scaleW={ATLAS_W} "
+        f"scaleH={atlas_h} pages=1 packed=0",
+        f'page id=0 file="{name}.png"',
+        f"chars count={len(glyphs)}",
+    ]
+    for (ch, l, t, r, b, adv), (px, py) in zip(glyphs, places):
+        w, h = max(r - l, 0), max(b - t, 0)
+        if w and h:
+            draw.text((px - l, py - t), ch, font=font, fill=(255, 255, 255, 255), anchor="ls")
+        lines.append(
+            f"char id={ord(ch)} x={px} y={py} width={w} height={h} "
+            f"xoffset={l} yoffset={ascent + t} xadvance={adv} page=0 chnl=15"
+        )
+
+    img.save(out_dir / f"{name}.png")
+    (out_dir / f"{name}.fnt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{name}: {len(glyphs)} glyph, atlas {ATLAS_W}x{atlas_h}, ascent={ascent}")
+
+
+def main() -> None:
+    ttf, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, size, weight, chars in FONTS:
+        build(ttf, out_dir, name, size, weight, chars)
+
+
+if __name__ == "__main__":
+    main()
