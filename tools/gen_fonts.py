@@ -20,7 +20,7 @@ ASCII = "".join(chr(c) for c in range(32, 127))
 FONTS = [
     ("nunito_time", 147, 800, "0123456789", -8),       # 105 * 1.403, letter-spacing -6
     ("nunito_date", 21, 500, ASCII + VIET, 0),          # 15 * 1.403
-    ("nunito_label", 18, 600, "ABCDEFGHIJKLMNOPQRSTUVWXYZ ", 1),  # 13 * 1.403
+    ("nunito_label", 18, 400, "ABCDEFGHIJKLMNOPQRSTUVWXYZ ", 1),  # 13 * 1.403
     ("nunito_hr", 36, 600, "0123456789-", 0),           # 26 * 1.403
     ("nunito_step", 29, 600, "0123456789-", 0),         # 21 * 1.403
 ]
