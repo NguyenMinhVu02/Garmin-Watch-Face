@@ -24,6 +24,10 @@ class BoldVNView extends WatchUi.WatchFace {
     private const COLOR_VALUE = 0xFFFFFF;
     private const COLOR_DIVIDER = 0x333333;
 
+    // Letter-spacing -6 của thiết kế (x1.403): kéo chữ số giờ/phút sát nhau.
+    // Làm trong code thay vì trong font để Connect IQ không cắt mép chữ số.
+    private const TIME_TRACK = -8;
+
     private var _cx as Number = 195;
     private var _cy as Number = 195;
     private var _s as Float = 1.0;
@@ -114,9 +118,19 @@ class BoldVNView extends WatchUi.WatchFace {
             }
         }
         dc.setColor(hourColor, Graphics.COLOR_TRANSPARENT);
-        drawBaseline(dc, px(48), py(151), _timeFont, hour.format("%02d"), Graphics.TEXT_JUSTIFY_LEFT);
+        drawTight(dc, px(48), py(151), hour.format("%02d"));
         dc.setColor(minColor, Graphics.COLOR_TRANSPARENT);
-        drawBaseline(dc, px(130), py(231), _timeFont, clock.min.format("%02d"), Graphics.TEXT_JUSTIFY_LEFT);
+        drawTight(dc, px(130), py(231), clock.min.format("%02d"));
+    }
+
+    // Vẽ từng chữ số, mỗi chữ cách nhau (độ rộng chữ + TIME_TRACK).
+    private function drawTight(dc as Dc, x as Number, baseY as Number, text as String) as Void {
+        var chars = text.toCharArray();
+        for (var i = 0; i < chars.size(); i++) {
+            var c = chars[i].toString();
+            drawBaseline(dc, x, baseY, _timeFont, c, Graphics.TEXT_JUSTIFY_LEFT);
+            x += dc.getTextWidthInPixels(c, _timeFont) + TIME_TRACK;
+        }
     }
 
     // Góc trên phải: vạch ngăn, nhãn "BPM", số nhịp tim.
