@@ -17,7 +17,7 @@ ASCII = "".join(chr(c) for c in range(32, 127))
 
 # (tên file, cỡ px, độ đậm, bộ ký tự)
 FONTS = [
-    ("nunito_time", 134, 500, "0123456789:"),
+    ("nunito_time", 134, 600, "0123456789:"),
     ("nunito_date", 27, 500, ASCII + VIET),
     ("nunito_data", 34, 600, "0123456789-.k "),
 ]
