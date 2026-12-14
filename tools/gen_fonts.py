@@ -73,6 +73,10 @@ def build(ttf: Path, out_dir: Path, name: str, size: int, weight: int, chars: st
             f"xoffset={l} yoffset={ascent + t} xadvance={adv} page=0 chnl=15"
         )
 
+    # Connect IQ đọc độ sáng của màu (không đọc kênh alpha) để làm mịn mép chữ,
+    # nên đặt R=G=B=alpha: mép chữ thành các mức xám chuyển tiếp.
+    a = img.getchannel("A")
+    img = Image.merge("RGBA", (a, a, a, a))
     img.save(out_dir / f"{name}.png")
     (out_dir / f"{name}.fnt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{name}: {len(glyphs)} glyph, atlas {ATLAS_W}x{atlas_h}, ascent={ascent}")
