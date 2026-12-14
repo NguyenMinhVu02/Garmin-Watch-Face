@@ -26,14 +26,26 @@ PAD = 2          # khoảng trống quanh mỗi glyph trong atlas
 ATLAS_W = 512
 
 
+def ink_bbox(font, ch: str, size: int):
+    """Khung phần mực (l, t, r, b) tính từ gốc chữ (đường chân chữ, anchor ls)."""
+    c = Image.new("L", (size * 4, size * 4), 0)
+    ImageDraw.Draw(c).text((size, size * 3), ch, font=font, fill=255, anchor="ls")
+    bb = c.getbbox()
+    if bb is None:
+        return (0, 0, 0, 0)
+    return (bb[0] - size, bb[1] - size * 3, bb[2] - size, bb[3] - size * 3)
+
+
 def build(ttf: Path, out_dir: Path, name: str, size: int, weight: int, chars: str) -> None:
     font = ImageFont.truetype(str(ttf), size)
     font.set_variation_by_axes([weight])
     ascent, descent = font.getmetrics()
 
+    # Đo khung ôm sát phần mực của từng glyph (getbbox của Pillow trả về khung theo
+    # bước nhảy, có thể hẹp hơn phần mực -> Connect IQ cắt mất mép chữ).
     glyphs = []
     for ch in dict.fromkeys(chars):  # bỏ trùng, giữ thứ tự
-        l, t, r, b = font.getbbox(ch, anchor="ls")
+        l, t, r, b = ink_bbox(font, ch, size)
         glyphs.append((ch, l, t, r, b, round(font.getlength(ch))))
 
     # Xếp glyph theo hàng vào atlas.
