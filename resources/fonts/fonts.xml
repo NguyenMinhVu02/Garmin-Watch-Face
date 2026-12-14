@@ -1,0 +1,7 @@
+<fonts xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <font id="TimeFont" filename="nunito_time.fnt" antialias="true" />
+    <font id="DateFont" filename="nunito_date.fnt" antialias="true" />
+    <font id="LabelFont" filename="nunito_label.fnt" antialias="true" />
+    <font id="HrFont" filename="nunito_hr.fnt" antialias="true" />
+    <font id="StepFont" filename="nunito_step.fnt" antialias="true" />
+</fonts>

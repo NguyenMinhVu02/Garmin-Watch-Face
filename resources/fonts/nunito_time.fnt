@@ -1,0 +1,14 @@
+info face="Nunito" size=147 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=2,2
+common lineHeight=201 base=149 scaleW=512 scaleH=222 pages=1 packed=0
+page id=0 file="nunito_time.png"
+chars count=10
+char id=48 x=2 y=2 width=88 height=108 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=49 x=92 y=2 width=88 height=106 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=50 x=182 y=2 width=88 height=106 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=51 x=272 y=2 width=88 height=107 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=52 x=362 y=2 width=88 height=107 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=53 x=2 y=112 width=88 height=106 xoffset=0 yoffset=45 xadvance=80 page=0 chnl=15
+char id=54 x=92 y=112 width=88 height=107 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=55 x=182 y=112 width=88 height=106 xoffset=0 yoffset=45 xadvance=80 page=0 chnl=15
+char id=56 x=272 y=112 width=88 height=108 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15
+char id=57 x=362 y=112 width=88 height=108 xoffset=0 yoffset=44 xadvance=80 page=0 chnl=15

@@ -1,0 +1,11 @@
+<strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <!-- Mặc định: tiếng Việt -->
+    <string id="AppName">BoldVN</string>
+    <string id="Day1">CN</string>
+    <string id="Day2">Thứ 2</string>
+    <string id="Day3">Thứ 3</string>
+    <string id="Day4">Thứ 4</string>
+    <string id="Day5">Thứ 5</string>
+    <string id="Day6">Thứ 6</string>
+    <string id="Day7">Thứ 7</string>
+</strings>
